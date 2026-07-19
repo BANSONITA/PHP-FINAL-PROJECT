@@ -215,9 +215,8 @@ if(isset($_SESSION['username'])){
     <!-- Left login box -->
     <div class="login-section">
         <form action="Check_login.php" method="POST" class="login-card">
-            <!-- Logo area (Replace text with an <img> tag when ready) -->
             <div class="logo-container">
-                <span>TVET</span>
+                <span>SONITA</span>
             </div>
             
             <h2>ស្វាគមន៍មកកាន់</h2>
@@ -225,12 +224,12 @@ if(isset($_SESSION['username'])){
 
             <div class="input-group">
                 <i class="fas fa-user"></i>
-                <input type="text" name="username" placeholder="BANSONITA01" required>
+                <input type="text" name="username" placeholder="Enter Name" required>
             </div>
 
             <div class="input-group">
                 <i class="fas fa-lock"></i>
-                <input type="password" name="password" placeholder="••••••••••••" required>
+                <input type="password" name="password" placeholder="Password" required>
             </div>
            <button type="submit" class="btn-submit">ចូល</button>
 
@@ -238,11 +237,7 @@ if(isset($_SESSION['username'])){
     </div>
 
     <!-- Right graphics panel -->
-    <div class="illustration-section">
-        <div class="ceiling-lamp"></div>
-        <!-- Replace the src URL with your actual asset path once you extract the cartoon graphics -->
-        <img src="https://via.placeholder.com/400x450/0c5679/ffffff?text=Character+Illustration" alt="Graphic Character" class="character-img">
-    </div>
+    
 </div>
 
 

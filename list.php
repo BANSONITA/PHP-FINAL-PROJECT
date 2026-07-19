@@ -1,56 +1,27 @@
 <?php
 
-
 session_start();
 
 
 if(!isset($_SESSION['username'])){
 
     header("Location: ../login.php");
-
     exit();
 
 }
-
 
 
 include "../config/connection.php";
 
 
 
-
 $sql = "
 
-SELECT
+SELECT *
 
-a.id,
+FROM tbl_teacher
 
-a.attendance_date,
-
-a.check_in,
-
-a.check_out,
-
-a.status,
-
-
-t.teacher_code,
-
-t.name_kh
-
-
-FROM tbl_attendance a
-
-
-INNER JOIN tbl_teacher t
-
-
-ON a.teacher_id = t.id
-
-
-
-ORDER BY a.attendance_date DESC
-
+ORDER BY teacher_code ASC
 
 
 ";
@@ -74,13 +45,13 @@ $result = mysqli_query($conn,$sql);
 
 
 <title>
-Attendance Report
+Teacher List
 </title>
 
 
 
 <link 
-href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" 
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
 rel="stylesheet">
 
 
@@ -101,18 +72,20 @@ rel="stylesheet">
 
 
 <h2>
-Attendance Report
+Teacher List
 </h2>
+
 
 
 <a href="add.php" class="btn btn-primary">
 
-Take Attendance
-
+Add Teacher
+   
 </a>
 
 
-</div>
+</div>  
+
 
 
 
@@ -129,13 +102,19 @@ Take Attendance
 
 <th>ID</th>
 
-<th>Teacher</th>
+<th>Photo</th>
 
-<th>Date</th>
+<th>Teacher Code</th>
 
-<th>Check In</th>
+<th>Name KH</th>
 
-<th>Check Out</th>
+<th>Name EN</th>
+
+<th>Gender</th>
+
+<th>Phone</th>
+
+<th>Email</th>
 
 <th>Status</th>
 
@@ -173,15 +152,39 @@ Take Attendance
 
 <td>
 
-<?php 
 
-echo $row['teacher_code'];
+<?php if($row['photo']!=""){ ?>
 
-echo " - ";
 
-echo $row['name_kh'];
+<img 
 
-?>
+src="../assets/images/<?php echo $row['photo'];?>"
+
+width="80"
+
+height="80"
+
+class="rounded">
+
+
+<?php }else{ ?>
+
+
+No Photo
+
+
+<?php } ?>
+
+
+</td>
+
+
+
+
+
+<td>
+
+<?php echo $row['teacher_code']; ?>
 
 </td>
 
@@ -190,7 +193,7 @@ echo $row['name_kh'];
 
 <td>
 
-<?php echo $row['attendance_date']; ?>
+<?php echo $row['name_kh']; ?>
 
 </td>
 
@@ -199,7 +202,7 @@ echo $row['name_kh'];
 
 <td>
 
-<?php echo $row['check_in']; ?>
+<?php echo $row['name_en']; ?>
 
 </td>
 
@@ -208,7 +211,7 @@ echo $row['name_kh'];
 
 <td>
 
-<?php echo $row['check_out']; ?>
+<?php echo $row['gender']; ?>
 
 </td>
 
@@ -217,9 +220,25 @@ echo $row['name_kh'];
 
 <td>
 
+<?php echo $row['phone']; ?>
+
+</td>
+
+
+
+
+<td>
+
+<?php echo $row['email']; ?>
+
+</td>
+
+
+
+
+<td>
 
 <?php echo $row['status']; ?>
-
 
 </td>
 

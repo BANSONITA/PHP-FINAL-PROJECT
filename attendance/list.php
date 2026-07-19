@@ -80,11 +80,11 @@ Teacher List
 <a href="add.php" class="btn btn-primary">
 
 Add Teacher
-
+   
 </a>
 
 
-</div>
+</div>  
 
 
 
