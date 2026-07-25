@@ -29,9 +29,17 @@ $present = mysqli_fetch_assoc($resultPresent);
 // ===========================
 // Overtime
 // ===========================
-$sqlOvertime = "SELECT COUNT(*) AS total FROM tbl_overtime";
-$resultOvertime = mysqli_query($conn, $sqlOvertime);
-$overtime = mysqli_fetch_assoc($resultOvertime);
+
+$today = date('Y-m-d');
+
+// SQL: ប្រើ SUM(total_hours) ដើម្បីបូកម៉ោងថ្ងៃនេះ
+$sql_overtime = "SELECT SUM(total_hours) AS total FROM tbl_overtime WHERE DATE(overtime_date) = '$today'";
+$res_overtime = mysqli_query($conn, $sql_overtime);
+$overtime     = mysqli_fetch_assoc($res_overtime);
+
+// ប្រសិនបើគ្មាន Overtime ថ្ងៃនេះទេ $overtime['total'] នឹងចេញ NULL ដូចនេះត្រូវកំណត់ឱ្យស្មើ 0
+$overtime_total = $overtime['total'] ? $overtime['total'] : 0;
+
 
 // ===========================
 // Total Attendance Reports Today (FIXED LOGIC)
@@ -90,15 +98,16 @@ include 'layout/sidebar.php';
                         </a>
                     </div>
 
-            <!-- Overtime -->
+             <!-- Overtime -->
             <div class="col-md-3 mb-3">
                 <a href="/teacher_attendance/overtime/add.php" style="text-decoration:none;">
                     <div class="card-box bg3 text-white p-4 rounded shadow">
                         <h5>Overtime</h5>
-                        <h2><?php echo $overtime['total']; ?></h2>
+                        <h2><?php echo $overtime_total; ?></h2>
                     </div>
                 </a>
             </div>
+
 
             <!-- Reports -->
             <div class="col-md-3 mb-3">

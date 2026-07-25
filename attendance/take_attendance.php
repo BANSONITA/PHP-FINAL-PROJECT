@@ -13,6 +13,7 @@ $teachers = mysqli_query($conn, "SELECT id, teacher_code, name_kh FROM tbl_teach
 
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="UTF-8">
     <title>Take Attendance</title>
@@ -20,117 +21,121 @@ $teachers = mysqli_query($conn, "SELECT id, teacher_code, name_kh FROM tbl_teach
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
-<body>
+<body class="bg-light">
 
 <div class="container mt-4">
 
-    <h2>Take Attendance</h2>
+    <div class="card shadow">
 
-    <form action="save_attendance.php" method="POST">
+        <div class="card-header bg-primary text-white">
 
-        <div class="mb-3">
-
-            <label>Date</label>
-
-            <input
-                type="date"
-                name="attendance_date"
-                class="form-control"
-                value="<?= date('Y-m-d') ?>"
-                required>
+            <h3 class="mb-0">Take Attendance</h3>
 
         </div>
 
-        <table class="table table-bordered">
+        <div class="card-body">
 
-            <thead class="table-dark">
+            <form action="save_attendance.php" method="POST">
 
-            <tr>
+                <div class="mb-3">
 
-                <th>Teacher</th>
+                    <label class="form-label">Attendance Date</label>
 
-                <th>Check In</th>
+                    <input
+                        type="date"
+                        name="attendance_date"
+                        class="form-control"
+                        value="<?= date('Y-m-d') ?>"
+                        required>
 
-                <th>Check Out</th>
+                </div>
 
-                <th>Status</th>
+                <table class="table table-bordered table-striped">
 
-            </tr>
+                    <thead class="table-dark">
 
-            </thead>
+                        <tr>
 
-            <tbody>
+                            <th>Teacher Code</th>
+                            <th>Teacher Name</th>
+                            <th>Check In</th>
+                            <th>Check Out</th>
+                            <th>Status</th>
 
-            <?php while($t=mysqli_fetch_assoc($teachers)){ ?>
+                        </tr>
 
-                <tr>
+                    </thead>
 
-                    <td>
+                    <tbody>
 
-                        <?= $t['teacher_code']." - ".$t['name_kh']; ?>
+                    <?php while($t = mysqli_fetch_assoc($teachers)){ ?>
 
-                        <input
-                            type="hidden"
-                            name="teacher_id[]"
-                            value="<?= $t['id']; ?>">
+                        <tr>
 
-                    </td>
+                            <td><?= $t['teacher_code']; ?></td>
 
-                    <td>
+                            <td>
 
-                        <input
-                            type="time"
-                            class="form-control"
-                            name="check_in[<?= $t['id']; ?>]">
+                                <?= $t['name_kh']; ?>
 
-                    </td>
+                                <input
+                                    type="hidden"
+                                    name="teacher_id[]"
+                                    value="<?= $t['id']; ?>">
 
-                    <td>
+                            </td>
 
-                        <input
-                            type="time"
-                            class="form-control"
-                            name="check_out[<?= $t['id']; ?>]">
+                            <td>
 
-                    </td>
+                                <input
+                                    type="time"
+                                    class="form-control"
+                                    name="check_in[<?= $t['id']; ?>]">
 
-                    <td>
+                            </td>
 
-                        <select
-                            class="form-select"
-                            name="status[<?= $t['id']; ?>]">
+                            <td>
 
-                            <option value="Present">Present</option>
+                                <input
+                                    type="time"
+                                    class="form-control"
+                                    name="check_out[<?= $t['id']; ?>]">
 
-                            <option value="Late">Late</option>
+                            </td>
 
-                            <option value="Absent">Absent</option>
+                            <td>
 
-                        </select>
+                                <span class="badge bg-secondary">
+                                    Auto
+                                </span>
 
-                    </td>
+                            </td>
 
-                </tr>
+                        </tr>
 
-            <?php } ?>
+                    <?php } ?>
 
-            </tbody>
+                    </tbody>
 
-        </table>
+                </table>
 
-        <button class="btn btn-primary">
+                <button type="submit" class="btn btn-success">
 
-            Save Attendance
+                    Save Attendance
 
-        </button>
+                </button>
 
-        <a href="report.php" class="btn btn-secondary">
+                <a href="reports.php" class="btn btn-secondary">
 
-            Back
+                    Back
 
-        </a>
+                </a>
 
-    </form>
+            </form>
+
+        </div>
+
+    </div>
 
 </div>
 

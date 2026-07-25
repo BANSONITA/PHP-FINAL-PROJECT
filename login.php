@@ -222,22 +222,41 @@ if(isset($_SESSION['username'])){
             <h2>ស្វាគមន៍មកកាន់</h2>
             <p>ការគ្រប់គ្រងវត្តមានគ្រូ</p>
 
+            <!-- Username Field -->
             <div class="input-group">
                 <i class="fas fa-user"></i>
                 <input type="text" name="username" placeholder="Enter Name" required>
             </div>
 
+            <!-- Password Field -->
             <div class="input-group">
                 <i class="fas fa-lock"></i>
-                <input type="password" name="password" placeholder="Password" required>
+                <input type="password" id="password" name="password" placeholder="Password" required>
+                <button type="button" class="eye" onclick="togglePassword()">
+                    <i id="eyeIcon" class="fas fa-eye"></i>
+                </button>
             </div>
-           <button type="submit" class="btn-submit">ចូល</button>
 
+            <!-- Remember Me & Forgot Password -->
+            <div class="d-flex justify-content-between mb-3 text-start small">
+                <div>
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember" style="color: rgba(255, 255, 255, 0.9);">Remember Me</label>
+                </div>
+                <a href="#" style="color:white;text-decoration:none;">Forgot Password?</a>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" name="login" class="btn-submit">
+                <i class="fas fa-sign-in-alt me-1"></i> ចូល
+            </button>
         </form>
     </div>
 
     <!-- Right graphics panel -->
-    
+    <div class="graphics-section">
+        
+    </div>
 </div>
 
 
